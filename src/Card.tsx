@@ -16,7 +16,7 @@ const Card: React.FC<countryCard> = ({
   flag,
 }) => {
   return (
-    <div className="card bg-base-100 w-64 shadow-2xl ">
+    <div className="card bg-base-100 w-64 shadow-2xl  bg-white dark:bg-gray-800 dark:text-gray-200">
       <figure className="h-1/2">
         <img
           src={flag}

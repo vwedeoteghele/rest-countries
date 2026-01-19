@@ -108,9 +108,9 @@ const CountryPage = () => {
   console.log(params);
 
   return (
-    <div>
+    <div className="min-h-screen">
       <Header />
-      <div className="max-w-7xl px-12 mx-auto mb-20 md:mb-0">
+      <div className="max-w-7xl min-h-screen px-12 mx-auto mb-20 md:mb-0 dark:text-gray-200">
         <div className="py-8">
           <Link to="/">
             <button className="btn md:w-32 shadow-2xl bg-gray-200">
@@ -133,14 +133,18 @@ const CountryPage = () => {
           </Link>
         </div>
         <div className="flex flex-col md:flex-row md:justify-between gap-6 md:gap-24  ">
-          <img src={country?.flags.svg} alt="" className="md:w-1/2" />
+          <img
+            src={country?.flags.svg}
+            alt=""
+            className="md:w-1/2 object-cover w-full h-auto"
+          />
           <div className="md:w-1/2">
             <h2 className="text-2xl font-bold my-4">{country?.name}</h2>
             <div className="flex flex-col md:flex-row md:justify-between gap-6 mb-8 md:mb-16">
-              <div className="md:w-1/2">
+              <div className="md:w-1/2 ">
                 <p>
                   <span className="font-semibold text-md">Native name:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.nativeName ? (
                       <span>{country.nativeName}</span>
                     ) : (
@@ -150,25 +154,25 @@ const CountryPage = () => {
                 </p>
                 <p>
                   <span className="font-semibold text-md">Population:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.population.toLocaleString()}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-md">Region:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.region}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-md">Sub-region:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.subregion}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-md">Capital:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.capital}
                   </span>
                 </p>
@@ -178,21 +182,21 @@ const CountryPage = () => {
                   <span className="font-semibold text-md">
                     Top level domain:
                   </span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.topLevelDomain[0]}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-md">Currency:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.currencies?.[0]?.name ?? "N/A"}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-md">Languages:</span>{" "}
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-200">
                     {country?.languages.map((language, index, array) => (
-                      <span className="mr-0.5">
+                      <span className="mr-0.5 dark:text-gray-200">
                         {language.name}
                         {index < array.length - 1 && ", "}
                       </span>
@@ -204,10 +208,12 @@ const CountryPage = () => {
             <h2>
               <span className="font-semibold">Border countries:</span>{" "}
               {country?.borders.length == 0 && (
-                <span className="text-sm text-gray-900">Island nation</span>
+                <span className="text-sm text-gray-900 dark:text-gray-200">
+                  Island nation
+                </span>
               )}
               {country?.borders.map((border) => (
-                <button className="btn btn-sm ml-3 text-xs bg-gray-200 shadow-md text-gray-700">
+                <button className="btn btn-sm m-1 text-xs bg-gray-200 shadow-md text-gray-700 dark:text-gray-900 inline-block ">
                   {border}
                 </button>
               )) ?? "N/A"}

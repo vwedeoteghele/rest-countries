@@ -1,9 +1,11 @@
 import React from "react";
 import useThemeStore from "./store/theme-store";
+import useTheme from "./useTheme";
 
 const Header = () => {
   const ThemeToggle = () => {
-    const { theme, toggleTheme } = useThemeStore();
+    // const { theme, toggleTheme } = useThemeStore();
+    const { theme, toggleTheme } = useTheme();
 
     return (
       <div onClick={toggleTheme} className="flex gap-1 cursor-pointer">
@@ -48,27 +50,9 @@ const Header = () => {
     );
   };
   return (
-    <div className="flex justify-between h-20 px-14 items-center dark:bg-gray-900 dark:text-gray-100 shadow-md bg-white">
+    <div className="flex justify-between h-20 px-14 items-center dark:bg-gray-800 dark:text-gray-200 shadow-md bg-white">
       <h1 className="text-xl font-bold">Where in the world?</h1>
-      <div className="flex gap-4 items-center">
-        {/* <span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="size-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
-            />
-          </svg>
-        </span> */}
-        {ThemeToggle()}
-      </div>
+      <div className="flex gap-4 items-center">{ThemeToggle()}</div>
     </div>
   );
 };

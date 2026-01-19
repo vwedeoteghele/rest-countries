@@ -1,15 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
 @plugin "daisyui";
-
-:root {
-  color-scheme: light;
-}
-.dark {
-  color-scheme: dark;
-}
 
 /* optional: smooth-ish background/text transition */
 html,
